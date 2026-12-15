@@ -57,3 +57,26 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+// Floating robot buddy: follows the reader down the page with a soft lag
+(() => {
+  const buddy = document.getElementById('buddy');
+  const track = document.getElementById('heroTrack');
+  if (!buddy) return;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let y = 0, vy = 0, lastScroll = window.scrollY, tilt = 0;
+  const frame = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const page = window.scrollY / max;
+    const heroEnd = track ? track.offsetTop + track.offsetHeight - innerHeight * 1.1 : 0;
+    buddy.classList.toggle('on', window.scrollY > heroEnd);
+    // target: glides from 18% to 68% of the screen height as you read
+    const target = innerHeight * (0.18 + page * 0.5);
+    if (calm) { y = target; } else { vy += (target - y) * 0.04; vy *= 0.82; y += vy; }
+    const speed = window.scrollY - lastScroll; lastScroll = window.scrollY;
+    tilt += ((Math.max(-18, Math.min(18, speed * 0.6))) - tilt) * 0.1;
+    buddy.style.transform = `translateY(${y.toFixed(1)}px) rotate(${(-tilt).toFixed(1)}deg)`;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();

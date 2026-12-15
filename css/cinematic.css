@@ -164,3 +164,19 @@ body { background: var(--bg); color: var(--ink); }
   .hero-track { height: auto; } .hero-stick { position: relative; height: 100vh; }
   .hero .hero-cards { margin-top: 0; }
 }
+
+/* ---------- floating robot buddy ---------- */
+.buddy { position: fixed; z-index: 40; right: 2.5vw; top: 0; width: 96px; display: block;
+  opacity: 0; pointer-events: none; transition: opacity .6s ease; text-decoration: none; }
+.buddy.on { opacity: 1; pointer-events: auto; }
+.buddy img { width: 100%; display: block; animation: buddy-bob 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(127,240,255,.5)) drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
+@keyframes buddy-bob { 50% { transform: translateY(-10px) rotate(3deg); } }
+.buddy-tip { position: absolute; right: 88%; top: 18%; white-space: nowrap; font-size: 13px; font-weight: 600;
+  color: var(--ink); padding: 8px 14px; border-radius: 99px;
+  background: rgba(60,48,150,.45); border: 1px solid rgba(190,180,255,.35);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s; }
+.buddy:hover .buddy-tip, .buddy:focus-visible .buddy-tip { opacity: 1; transform: none; }
+.buddy:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; border-radius: 20px; }
+@media (max-width: 640px) { .buddy { width: 64px; right: 10px; } .buddy-tip { display: none; } }
