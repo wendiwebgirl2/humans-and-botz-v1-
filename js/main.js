@@ -43,4 +43,17 @@
     layers.forEach((l) => { const d = +l.dataset.d; l.style.transform = `translate(${-x * d}px,${-y * d * .5}px)`; });
   });
   hero.addEventListener('pointerleave', () => layers.forEach((l) => { l.style.transform = ''; }));
+
+  // scroll progress 0..1 across the tall hero drives the separation
+  let ticking = false;
+  const update = () => {
+    const r = (document.getElementById('heroTrack') || hero).getBoundingClientRect();
+    const span = Math.max(1, r.height - window.innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    hero.style.setProperty('--p', p.toFixed(3));
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
