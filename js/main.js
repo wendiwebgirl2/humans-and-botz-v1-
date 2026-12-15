@@ -69,7 +69,9 @@
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const page = window.scrollY / max;
     const heroEnd = track ? track.offsetTop + track.offsetHeight - innerHeight * 1.1 : 0;
-    buddy.classList.toggle('on', window.scrollY > heroEnd);
+    const on = window.scrollY > heroEnd;
+    buddy.classList.toggle('on', on);
+    document.body.classList.toggle('buddy-on', on);
     // target: glides from 18% to 68% of the screen height as you read
     const target = innerHeight * (0.18 + page * 0.5);
     if (calm) { y = target; } else { vy += (target - y) * 0.04; vy *= 0.82; y += vy; }

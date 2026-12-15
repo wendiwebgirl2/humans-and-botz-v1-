@@ -180,3 +180,6 @@ body { background: var(--bg); color: var(--ink); }
 .buddy:hover .buddy-tip, .buddy:focus-visible .buddy-tip { opacity: 1; transform: none; }
 .buddy:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; border-radius: 20px; }
 @media (max-width: 640px) { .buddy { width: 64px; right: 10px; } .buddy-tip { display: none; } }
+/* hand-off: the big hero robot fades out when the floating one appears */
+.cast-b, .cast-halo { transition: opacity .5s ease; }
+.buddy-on .cast-b, .buddy-on .cast-halo { opacity: 0; }
