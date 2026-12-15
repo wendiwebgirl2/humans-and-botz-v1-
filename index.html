@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cinematic.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"ProfessionalService",
@@ -52,10 +53,25 @@
 <main>
 
   <!-- ===== HERO ===== -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-wash"></div>
-    <div class="hero-wash-bottom"></div>
+  <section class="hero" aria-label="A woman strategist and a small friendly robot touch hands in a night studio">
+    <div class="cine" aria-hidden="true">
+      <div class="cine-cam">
+        <div class="cine-L cine-sky" data-d="4"></div>
+        <div class="cine-L cine-win" data-d="6"><div class="cine-L cine-bokeh" id="bokeh"></div></div>
+        <div class="cine-L cine-key" data-d="8"></div>
+        <div class="cine-L cine-floor" data-d="10"></div>
+        <div class="cine-L" data-d="16">
+          <div class="cine-actors">
+            <div class="cine-refl"><img class="cine-wom" src="images/woman.webp" alt=""><img class="cine-bot" src="images/bot.webp" alt=""></div>
+            <div class="cine-contact"></div><div class="cine-botsh"></div><div class="cine-halo"></div>
+            <img class="cine-wom" src="images/woman.webp" alt="">
+            <img class="cine-bot" src="images/bot.webp" alt="">
+          </div>
+        </div>
+        <div class="cine-L cine-dust" id="dust" data-d="30"></div>
+      </div>
+      <div class="cine-vig"></div><div class="cine-grain"></div>
+    </div>
 
     <div class="hero-content">
       <div class="hero-badge">
