@@ -388,10 +388,13 @@
       </div>
       <form class="contact-card contact-form" id="contactForm" action="contact.php" method="post" novalidate>
         <div class="contact-card-title">Book a call</div>
-        <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-        <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-        <label>What do you need?
+        <div class="form-row">
+          <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+        </div>
+        <div class="form-row">
+          <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label>What do you need?
           <select name="need">
             <option>AI video or avatar content</option>
             <option>Motion graphics or video</option>
@@ -402,6 +405,7 @@
             <option>Something else</option>
           </select>
         </label>
+        </div>
         <label>Tell us about your project<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
         <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         <button class="btn btn-white" type="submit">Request my call</button>
