@@ -28,9 +28,14 @@ if ($name === '' || !$email || $msg === '') { done(false, 'Please add your name,
 
 $subject = 'New call request from ' . $name;
 $body = "Name: $name\nEmail: $email\nPhone: $phone\nNeeds: $need\n\nMessage:\n$msg\n\nSent from humansandbotz.com";
-$headers = "From: Humans & Botz website <no-reply@humansandbotz.com>\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8";
+// Hostinger only delivers PHP mail sent From a real mailbox on this domain
+$from = 'hello@humansandbotz.com';
+$headers = "From: Humans & Botz website <$from>\r\nReply-To: $name <$email>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
 
-if (mail($to, $subject, $body, $headers)) {
+// Backup copy of every request, kept outside the public web folder so no lead is lost
+@file_put_contents(dirname(__DIR__) . '/form-submissions.log', date('c') . "\n$body\n----\n", FILE_APPEND | LOCK_EX);
+
+if (mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . $from)) {
   done(true, 'Thanks! Your request is in. We will reply within one business day.', $ajax);
 }
 done(false, 'Sorry, that did not send. Please email hello@humansandbotz.com or call 786.447.7084.', $ajax);
