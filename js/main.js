@@ -82,3 +82,11 @@
   };
   requestAnimationFrame(frame);
 })();
+
+// cue:cast illustration: voice waveform bars
+(() => {
+  const w = document.getElementById('ccWave');
+  if (!w) return;
+  w.innerHTML = Array.from({ length: 28 }, (_, i) =>
+    `<i style="height:${20 + Math.round(Math.abs(Math.sin(i * 1.7)) * 80)}%;animation-delay:-${(i % 7) * 0.15}s"></i>`).join('');
+})();
