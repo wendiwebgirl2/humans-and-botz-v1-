@@ -214,3 +214,8 @@ body { background: var(--bg); color: var(--ink); }
 .event-img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--blob1); border: 1px solid rgba(190,180,255,.28); }
 @media (max-width: 1024px) { .case { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .cc-body { grid-template-columns: 1fr; } .cc-video { min-height: 240px; } .events-photos .event-img { grid-row: auto !important; height: 220px; } }
+
+/* pose swap: first pose fades into the presenting pose as you scroll */
+.cast { --swap: clamp(0, calc((var(--p) - .3) * 6), 1); }
+.cast-w { opacity: calc(1 - var(--swap)); }
+.cast-w.cast-w2 { width: 71%; opacity: var(--swap); }
