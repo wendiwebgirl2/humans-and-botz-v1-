@@ -90,3 +90,27 @@
   w.innerHTML = Array.from({ length: 28 }, (_, i) =>
     `<i style="height:${20 + Math.round(Math.abs(Math.sin(i * 1.7)) * 80)}%;animation-delay:-${(i % 7) * 0.15}s"></i>`).join('');
 })();
+
+// Contact form: send without leaving the page
+(() => {
+  const f = document.getElementById('contactForm');
+  const st = document.getElementById('formStatus');
+  if (!f || !st) return;
+  const q = new URLSearchParams(location.search).get('sent');
+  if (q) { st.textContent = q === '1' ? 'Thanks! Your request is in.' : 'Sorry, that did not send. Please email hello@humansandbotz.com.'; st.className = 'form-status ' + (q === '1' ? 'ok' : 'err'); }
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const btn = f.querySelector('button');
+    btn.disabled = true; st.className = 'form-status'; st.textContent = 'Sending…';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      const d = await r.json();
+      st.textContent = d.message; st.className = 'form-status ' + (d.ok ? 'ok' : 'err');
+      if (d.ok) f.reset();
+    } catch (err) {
+      st.textContent = 'Sorry, that did not send. Please email hello@humansandbotz.com or call 786.447.7084.'; st.className = 'form-status err';
+    }
+    btn.disabled = false;
+  });
+})();

@@ -219,3 +219,20 @@ body { background: var(--bg); color: var(--ink); }
 .cast { --swap: clamp(0, calc((var(--p) - .3) * 6), 1); }
 .cast-w { opacity: calc(1 - var(--swap)); }
 .cast-w.cast-w2 { width: 71%; opacity: var(--swap); }
+
+/* ---------- contact form ---------- */
+.contact-form { display: grid; gap: 12px; }
+.contact-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #fff; }
+.contact-form .opt { font-weight: 400; opacity: .7; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  font: 16px 'IBM Plex Sans', sans-serif; color: #fff; width: 100%;
+  background: rgba(9,7,28,.35); border: 1px solid rgba(255,255,255,.3); border-radius: 16px; padding: 12px 14px; }
+.contact-form select option { color: #15182a; }
+.contact-form textarea { resize: vertical; min-height: 100px; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: 3px solid var(--acc); outline-offset: 1px; }
+.contact-form .btn { border: 0; cursor: pointer; justify-self: start; min-height: 48px; }
+.contact-form .hp { position: absolute; left: -9999px; }
+.form-status { margin: 0; min-height: 1.4em; font-size: 15px; }
+.form-status.ok { color: #b8ffe8; } .form-status.err { color: #ffd0d0; }
+.contact-links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; }
+.contact-links a { color: #fff; text-decoration: none; opacity: .85; font-weight: 600; }
