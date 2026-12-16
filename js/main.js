@@ -111,20 +111,20 @@
   const st = document.getElementById('formStatus');
   if (!f || !st) return;
   const q = new URLSearchParams(location.search).get('sent');
-  if (q) { st.textContent = q === '1' ? 'Thanks! Your request is in.' : 'Sorry, that did not send. Please email hello@humansandbotz.com.'; st.className = 'form-status ' + (q === '1' ? 'ok' : 'err'); }
+  if (q) { st.textContent = q === '1' ? 'Transmission complete. Our humans will reply within one business day. Beep boop, bot out.' : 'Error: signal lost in the circuits. Please email hello@humansandbotz.com.'; st.className = 'form-status ' + (q === '1' ? 'ok' : 'err'); }
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!f.reportValidity()) return;
     const btn = f.querySelector('button');
-    btn.disabled = true; st.className = 'form-status'; st.textContent = 'Sending…';
+    btn.disabled = true; btn.textContent = 'Transmitting…'; st.className = 'form-status busy'; st.textContent = 'Beep boop. Processing your message and beaming it to our humans';
     try {
       const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
       const d = await r.json();
       st.textContent = d.message; st.className = 'form-status ' + (d.ok ? 'ok' : 'err');
       if (d.ok) f.reset();
     } catch (err) {
-      st.textContent = 'Sorry, that did not send. Please email hello@humansandbotz.com or call 786.447.7084.'; st.className = 'form-status err';
+      st.textContent = 'Error: signal lost in the circuits. Please email hello@humansandbotz.com or call 786.447.7084.'; st.className = 'form-status err';
     }
-    btn.disabled = false;
+    btn.disabled = false; btn.textContent = 'Request my call';
   });
 })();

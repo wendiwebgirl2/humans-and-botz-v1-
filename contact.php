@@ -24,7 +24,7 @@ $phone = $clean('phone', 40);
 $need  = $clean('need', 80);
 $msg   = trim(mb_substr(strip_tags($_POST['message'] ?? ''), 0, 3000));
 
-if ($name === '' || !$email || $msg === '') { done(false, 'Please add your name, a valid email and a short message.', $ajax); }
+if ($name === '' || !$email || $msg === '') { done(false, 'Input error: please add your name, a valid email and a short message, then try again.', $ajax); }
 
 $subject = 'New call request from ' . $name;
 $body = "Name: $name\nEmail: $email\nPhone: $phone\nNeeds: $need\n\nMessage:\n$msg\n\nSent from humansandbotz.com";
@@ -36,6 +36,6 @@ $headers = "From: Humans & Botz website <$from>\r\nReply-To: $name <$email>\r\nM
 @file_put_contents(dirname(__DIR__) . '/form-submissions.log', date('c') . "\n$body\n----\n", FILE_APPEND | LOCK_EX);
 
 if (mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . $from)) {
-  done(true, 'Thanks! Your request is in. We will reply within one business day.', $ajax);
+  done(true, 'Transmission complete. Your message has been delivered to our humans, who will reply within one business day. Beep boop, bot out.', $ajax);
 }
-done(false, 'Sorry, that did not send. Please email hello@humansandbotz.com or call 786.447.7084.', $ajax);
+done(false, 'Error: signal lost in the circuits. Please email hello@humansandbotz.com or call 786.447.7084.', $ajax);
