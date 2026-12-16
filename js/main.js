@@ -58,26 +58,40 @@
   update();
 })();
 
-// Floating robot buddy: follows the reader down the page with a soft lag
+// Floating robot buddy: follows the mouse with a soft lag; on touch screens it glides down the right side
 (() => {
   const buddy = document.getElementById('buddy');
   const track = document.getElementById('heroTrack');
   if (!buddy) return;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let y = 0, vy = 0, lastScroll = window.scrollY, tilt = 0;
+  const fine = window.matchMedia('(pointer: fine)').matches;
+  let mx = null, my = null, lastMove = 0;
+  if (fine) window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; lastMove = performance.now(); }, { passive: true });
+  let x = innerWidth - 130, y = innerHeight * 0.3, vx = 0, vy = 0, tilt = 0, face = 1;
   const frame = () => {
+    const w = buddy.offsetWidth || 96;
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const page = window.scrollY / max;
     const heroEnd = track ? track.offsetTop + track.offsetHeight - innerHeight * 1.1 : 0;
     const on = window.scrollY > heroEnd;
     buddy.classList.toggle('on', on);
     document.body.classList.toggle('buddy-on', on);
-    // target: glides from 18% to 68% of the screen height as you read
-    const target = innerHeight * (0.18 + page * 0.5);
-    if (calm) { y = target; } else { vy += (target - y) * 0.04; vy *= 0.82; y += vy; }
-    const speed = window.scrollY - lastScroll; lastScroll = window.scrollY;
-    tilt += ((Math.max(-18, Math.min(18, speed * 0.6))) - tilt) * 0.1;
-    buddy.style.transform = `translateY(${y.toFixed(1)}px) rotate(${(-tilt).toFixed(1)}deg)`;
+    const following = fine && mx !== null && performance.now() - lastMove < 4000;
+    buddy.classList.toggle('follow', following);
+    // target: just beside the cursor, or the right edge gliding with the page
+    let tx, ty;
+    if (following) {
+      const side = mx > innerWidth - w - 140 ? -1 : 1;
+      tx = mx + (side > 0 ? 36 : -w - 36); ty = my - w * 0.55;
+    } else {
+      tx = innerWidth - w - innerWidth * 0.025; ty = innerHeight * (0.18 + (window.scrollY / max) * 0.5);
+    }
+    tx = Math.max(8, Math.min(innerWidth - w - 8, tx)); ty = Math.max(70, Math.min(innerHeight - w - 8, ty));
+    if (calm) { x = tx; y = ty; vx = vy = 0; }
+    else { vx = (vx + (tx - x) * 0.05) * 0.8; vy = (vy + (ty - y) * 0.05) * 0.8; x += vx; y += vy; }
+    if (Math.abs(vx) > 0.6) face = vx > 0 ? -1 : 1; // the robot points left by default
+    tilt += (Math.max(-16, Math.min(16, vx * 1.2)) - tilt) * 0.12;
+    buddy.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+    buddy.querySelector('img').style.scale = `${face} 1`;
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

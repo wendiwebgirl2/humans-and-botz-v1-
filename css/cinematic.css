@@ -166,7 +166,7 @@ body { background: var(--bg); color: var(--ink); }
 }
 
 /* ---------- floating robot buddy ---------- */
-.buddy { position: fixed; z-index: 40; right: 2.5vw; top: 0; width: 96px; display: block;
+.buddy { position: fixed; z-index: 40; left: 0; top: 0; width: 96px; display: block;
   opacity: 0; pointer-events: none; transition: opacity .6s ease; text-decoration: none; }
 .buddy.on { opacity: 1; pointer-events: auto; }
 .buddy img { width: 100%; display: block; animation: buddy-bob 3.2s ease-in-out infinite;
@@ -179,7 +179,8 @@ body { background: var(--bg); color: var(--ink); }
   opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s; }
 .buddy:hover .buddy-tip, .buddy:focus-visible .buddy-tip { opacity: 1; transform: none; }
 .buddy:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; border-radius: 20px; }
-@media (max-width: 640px) { .buddy { width: 64px; right: 10px; } .buddy-tip { display: none; } }
+@media (max-width: 640px) { .buddy { width: 64px; } .buddy-tip { display: none; } }
+.buddy.follow .buddy-tip { display: none; }
 /* hand-off: the big hero robot fades out when the floating one appears */
 .cast-b, .cast-halo { transition: opacity .5s ease; }
 .buddy-on .cast-b, .buddy-on .cast-halo { opacity: 0; }
